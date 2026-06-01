@@ -1,0 +1,28 @@
+{
+  "name": "arris-schools",
+  "version": "1.0.0",
+  "description": "Arris Schools — Professional Web App (Preparatory, Junior & Secondary)",
+  "main": "index.html",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "dev": "npx lite-server",
+    "start": "npx lite-server"
+  },
+  "keywords": [
+    "school",
+    "education",
+    "nigeria",
+    "typescript",
+    "supabase"
+  ],
+  "author": "Arris Schools",
+  "license": "MIT",
+  "devDependencies": {
+    "lite-server": "^2.6.1",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.106.2"
+  }
+}

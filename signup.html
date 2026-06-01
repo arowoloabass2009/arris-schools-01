@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — Arris Schools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-body">
+
+<div class="auth-layout">
+  <!-- Left Panel -->
+  <div class="auth-panel">
+    <a href="index.html" class="auth-brand">
+      <div class="navbar-logo" style="width:52px;height:52px;font-size:1.5rem;">A</div>
+      <div>
+        <div class="navbar-name" style="font-size:1.4rem;color:#fff;">Arris <span style="color:var(--accent);">Schools</span></div>
+        <div style="font-size:.8rem;color:rgba(255,255,255,.6);">Excellence in Education</div>
+      </div>
+    </a>
+    <div class="auth-panel-content">
+      <h2 class="auth-panel-title">Join the Arris Family</h2>
+      <p class="auth-panel-sub">Create your account to begin the enrolment journey for your child.</p>
+      <div class="auth-features">
+        <div class="auth-feature"><span>✓</span> Access all three school divisions</div>
+        <div class="auth-feature"><span>✓</span> Track application status in real-time</div>
+        <div class="auth-feature"><span>✓</span> Secure document submission</div>
+        <div class="auth-feature"><span>✓</span> Direct communication with staff</div>
+      </div>
+    </div>
+    <div class="auth-panel-divisions">
+      <div class="panel-div-badge">🌱 Preparatory</div>
+      <div class="panel-div-badge">📚 Junior</div>
+      <div class="panel-div-badge">🎓 Secondary</div>
+    </div>
+  </div>
+
+  <!-- Right Form -->
+  <div class="auth-form-side">
+    <div class="auth-form-wrap">
+      <div class="auth-form-header">
+        <h1>Create Account</h1>
+        <p>Already have an account? <a href="login.html" class="auth-link">Sign in</a></p>
+      </div>
+
+      <!-- Step Indicator -->
+      <div class="steps" id="stepIndicator">
+        <div class="step-item active" id="step-ind-1">
+          <div class="step-circle">1</div>
+          <div class="step-label">Personal</div>
+        </div>
+        <div class="step-item" id="step-ind-2">
+          <div class="step-circle">2</div>
+          <div class="step-label">Child Info</div>
+        </div>
+        <div class="step-item" id="step-ind-3">
+          <div class="step-circle">3</div>
+          <div class="step-label">Account</div>
+        </div>
+      </div>
+
+      <!-- Step 1: Personal Info -->
+      <form id="signupStep1" class="signup-step active">
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">First Name *</label>
+            <input type="text" name="firstName" class="form-control" placeholder="e.g. Amaka"
+              data-validate="required" data-label="First Name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name *</label>
+            <input type="text" name="lastName" class="form-control" placeholder="e.g. Okonkwo"
+              data-validate="required" data-label="Last Name" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address *</label>
+          <div class="input-icon-wrap">
+            <span class="icon">✉</span>
+            <input type="email" name="email" class="form-control" placeholder="you@example.com"
+              data-validate="required|email" data-label="Email" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number *</label>
+          <div class="input-icon-wrap">
+            <span class="icon">📞</span>
+            <input type="tel" name="phone" class="form-control" placeholder="08012345678"
+              data-validate="required|phone" data-label="Phone" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Relationship to Child *</label>
+          <select name="relationship" class="form-control form-select"
+            data-validate="required" data-label="Relationship">
+            <option value="">Select relationship</option>
+            <option>Father</option>
+            <option>Mother</option>
+            <option>Guardian</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-primary" style="width:100%;" onclick="nextStep(1)">
+          Continue →
+        </button>
+      </form>
+
+      <!-- Step 2: Child Info -->
+      <form id="signupStep2" class="signup-step">
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Child's First Name *</label>
+            <input type="text" name="childFirst" class="form-control" placeholder="e.g. Chidi"
+              data-validate="required" data-label="Child's First Name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Child's Last Name *</label>
+            <input type="text" name="childLast" class="form-control" placeholder="e.g. Okonkwo"
+              data-validate="required" data-label="Child's Last Name" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date of Birth *</label>
+          <input type="date" name="dob" class="form-control"
+            data-validate="required" data-label="Date of Birth" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Gender *</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="gender" value="male" /> Male
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="gender" value="female" /> Female
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Division Applying For *</label>
+          <select name="division" class="form-control form-select"
+            data-validate="required" data-label="Division" id="divisionSelect">
+            <option value="">Select division</option>
+            <option value="preparatory">🌱 Preparatory School (Ages 3–6)</option>
+            <option value="junior">📚 Junior School (Ages 7–12)</option>
+            <option value="secondary">🎓 Secondary School (Ages 13–18)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Previous School (if any)</label>
+          <input type="text" name="prevSchool" class="form-control" placeholder="Name of previous school" />
+        </div>
+        <div class="step-nav">
+          <button type="button" class="btn btn-outline" onclick="prevStep(2)">← Back</button>
+          <button type="button" class="btn btn-primary" onclick="nextStep(2)">Continue →</button>
+        </div>
+      </form>
+
+      <!-- Step 3: Account Setup -->
+      <form id="signupStep3" class="signup-step" onsubmit="handleSignup(event)">
+        <div class="form-group">
+          <label class="form-label">Create Password *</label>
+          <div class="input-icon-wrap">
+            <span class="icon">🔒</span>
+            <input type="password" id="password" name="password" class="form-control"
+              placeholder="Min. 8 characters"
+              data-validate="required|password" data-label="Password" />
+          </div>
+          <div class="password-strength mt-8">
+            <div style="background:var(--border);border-radius:50px;height:4px;">
+              <div class="password-strength-bar" style="width:0%;height:4px;border-radius:50px;"></div>
+            </div>
+            <div class="password-strength-label" style="font-size:.78rem;margin-top:4px;font-weight:600;"></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirm Password *</label>
+          <div class="input-icon-wrap">
+            <span class="icon">🔒</span>
+            <input type="password" name="confirmPassword" class="form-control"
+              placeholder="Re-enter password"
+              data-validate="required" data-label="Confirm Password" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">How did you hear about us?</label>
+          <select name="referral" class="form-control form-select">
+            <option value="">Select an option</option>
+            <option>Social Media</option>
+            <option>Friend / Family</option>
+            <option>Google Search</option>
+            <option>Newspaper / Magazine</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" name="terms" id="terms" />
+            <span>I agree to the <a href="#" class="auth-link">Terms of Service</a> and <a href="#" class="auth-link">Privacy Policy</a></span>
+          </label>
+        </div>
+        <div class="step-nav">
+          <button type="button" class="btn btn-outline" onclick="prevStep(3)">← Back</button>
+          <button type="submit" class="btn btn-primary">Create Account 🎉</button>
+        </div>
+      </form>
+
+      <!-- Success State -->
+      <div id="signupSuccess" class="signup-success" style="display:none;">
+        <div class="success-icon">🎉</div>
+        <h2>Welcome to Arris Schools!</h2>
+        <p>Your account has been created successfully. Please proceed to complete your KYC verification to finalise your child's enrolment.</p>
+        <div class="flex gap-16 mt-24" style="justify-content:center;flex-wrap:wrap;">
+          <a href="kyc.html" class="btn btn-primary">Complete KYC →</a>
+          <a href="login.html" class="btn btn-outline">Sign In</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/app.js"></script>
+<script src="js/supabase.js"></script>
+<script>
+  let currentStep = 1;
+  const formData = {};
+
+  function nextStep(step) {
+    const form = document.getElementById(`signupStep${step}`);
+    const result = FormValidator.validate(form);
+    if (!result.isValid) { FormValidator.showErrors(form, result.errors); return; }
+    new FormData(form).forEach((v, k) => formData[k] = v);
+    form.classList.remove('active');
+    document.getElementById(`signupStep${step + 1}`).classList.add('active');
+    document.getElementById(`step-ind-${step}`).classList.remove('active');
+    document.getElementById(`step-ind-${step}`).classList.add('done');
+    document.getElementById(`step-ind-${step}`).querySelector('.step-circle').textContent = '✓';
+    document.getElementById(`step-ind-${step + 1}`).classList.add('active');
+    currentStep = step + 1;
+  }
+
+  function prevStep(step) {
+    document.getElementById(`signupStep${step}`).classList.remove('active');
+    document.getElementById(`signupStep${step - 1}`).classList.add('active');
+    document.getElementById(`step-ind-${step}`).classList.remove('active');
+    document.getElementById(`step-ind-${step - 1}`).classList.remove('done');
+    document.getElementById(`step-ind-${step - 1}`).querySelector('.step-circle').textContent = step - 1;
+    document.getElementById(`step-ind-${step - 1}`).classList.add('active');
+    currentStep = step - 1;
+  }
+
+  async function handleSignup(e) {
+    e.preventDefault();
+    const form = e.target;
+    const result = FormValidator.validate(form);
+    if (!result.isValid) { FormValidator.showErrors(form, result.errors); return; }
+
+    const pw  = form.querySelector('[name="password"]').value;
+    const cpw = form.querySelector('[name="confirmPassword"]').value;
+    if (pw !== cpw) { window._toast.show('Passwords do not match.', 'error'); return; }
+    if (!form.querySelector('#terms').checked) {
+      window._toast.show('Please accept the Terms of Service.', 'error'); return;
+    }
+
+    new FormData(form).forEach((v, k) => formData[k] = v);
+
+    const submitBtn = form.querySelector('[type="submit"]');
+    submitBtn.textContent = 'Creating account…';
+    submitBtn.disabled = true;
+
+    try {
+      await SupabaseAuth.signUp({
+        firstName:    formData.firstName,
+        lastName:     formData.lastName,
+        email:        formData.email,
+        password:     formData.password,
+        phone:        formData.phone,
+        relationship: formData.relationship,
+        referral:     formData.referral || null,
+        childFirst:   formData.childFirst,
+        childLast:    formData.childLast,
+        childDob:     formData.dob,
+        childGender:  formData.gender,
+        division:     formData.division,
+        prevSchool:   formData.prevSchool || null
+      });
+
+      form.classList.remove('active');
+      document.getElementById('stepIndicator').style.display = 'none';
+      document.getElementById('signupSuccess').style.display = 'block';
+      window._toast.show('Account created! Please check your email to confirm.', 'success');
+    } catch (err) {
+      window._toast.show(err.message || 'Sign up failed. Please try again.', 'error');
+      submitBtn.textContent = 'Create Account 🎉';
+      submitBtn.disabled = false;
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const div = params.get('division');
+    if (div) document.getElementById('divisionSelect').value = div;
+  });
+</script>
+</body>
+</html>

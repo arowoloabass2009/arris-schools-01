@@ -1,0 +1,16 @@
+{
+  "server": {
+    "baseDir": "./"
+  },
+  "port": 3000,
+  "open": true,
+  "notify": true,
+  "watchOptions": {
+    "ignoreInitial": true
+  },
+  "files": [
+    "*.html",
+    "css/*.css",
+    "js/*.js"
+  ]
+}

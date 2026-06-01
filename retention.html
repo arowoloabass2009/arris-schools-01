@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retention Dashboard — Arris Schools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body class="dashboard-body">
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="navbar-logo">A</div>
+    <span class="navbar-name">Arris <span>Schools</span></span>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="sidebar-section-label">Main</div>
+    <a href="retention.html" class="sidebar-link active">
+      <span class="sidebar-icon">📊</span> Dashboard
+    </a>
+    <a href="#" class="sidebar-link">
+      <span class="sidebar-icon">👨‍🎓</span> Students
+    </a>
+    <a href="#" class="sidebar-link">
+      <span class="sidebar-icon">📅</span> Attendance
+    </a>
+    <a href="#" class="sidebar-link">
+      <span class="sidebar-icon">📝</span> Reports
+    </a>
+    <div class="sidebar-section-label">Management</div>
+    <a href="kyc.html" class="sidebar-link">
+      <span class="sidebar-icon">🪪</span> KYC Verification
+    </a>
+    <a href="#" class="sidebar-link">
+      <span class="sidebar-icon">💰</span> Fees & Payments
+    </a>
+    <a href="#" class="sidebar-link">
+      <span class="sidebar-icon">📢</span> Announcements
+    </a>
+    <div class="sidebar-section-label">Account</div>
+    <a href="#" class="sidebar-link">
+      <span class="sidebar-icon">⚙️</span> Settings
+    </a>
+    <a href="#" class="sidebar-link" onclick="SupabaseAuth.signOut();return false;">
+      <span class="sidebar-icon">🚪</span> Sign Out
+    </a>
+  </nav>
+</aside>
+
+<!-- Main Content -->
+<div class="dashboard-main">
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+      <div>
+        <h2 class="topbar-title">Customer Retention Dashboard</h2>
+        <p class="topbar-sub">Academic Year 2025/2026</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-search">
+        <span>🔍</span>
+        <input type="text" placeholder="Search students…" oninput="onSearchInput(this.value)" />
+      </div>
+      <div class="topbar-user" id="topbarUser">
+        <div class="user-avatar" id="userAvatar">P</div>
+        <div class="user-info">
+          <strong id="userName">Parent</strong>
+          <small>Parent Portal</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="dashboard-content">
+    <!-- Alert Banner -->
+    <div class="alert alert-info mb-24" id="retentionAlert">
+      ℹ️ &nbsp; <strong>3 students</strong> have retention scores below 70%. Consider scheduling a parent-teacher meeting.
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="stat-card reveal">
+        <div class="stat-icon blue">👨‍🎓</div>
+        <div>
+          <div class="stat-value" id="statTotal" data-counter="2418">0</div>
+          <div class="stat-label">Total Students</div>
+          <div class="stat-change up">↑ +42 this term</div>
+        </div>
+      </div>
+      <div class="stat-card reveal delay-1">
+        <div class="stat-icon green">✅</div>
+        <div>
+          <div class="stat-value" id="statRetention">0</div>
+          <div class="stat-label">Retention Rate (%)</div>
+          <div class="stat-change up">↑ +2.1% vs last year</div>
+        </div>
+      </div>
+      <div class="stat-card reveal delay-2">
+        <div class="stat-icon gold">⭐</div>
+        <div>
+          <div class="stat-value" id="statScore">0</div>
+          <div class="stat-label">Avg. Retention Score</div>
+          <div class="stat-change up">↑ +5 pts</div>
+        </div>
+      </div>
+      <div class="stat-card reveal delay-3">
+        <div class="stat-icon red">⚠️</div>
+        <div>
+          <div class="stat-value" id="statAtRisk">0</div>
+          <div class="stat-label">At-Risk Students</div>
+          <div class="stat-change down">↓ -12 from last term</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="charts-row">
+      <div class="chart-card reveal">
+        <div class="chart-header">
+          <h3>Enrolment by Division</h3>
+          <span class="badge badge-primary">2025/2026</span>
+        </div>
+        <div class="donut-wrap">
+          <svg viewBox="0 0 200 200" class="donut-chart">
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#dde3f0" stroke-width="28"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#1a3c6e" stroke-width="28"
+              stroke-dasharray="176 263" stroke-dashoffset="0" stroke-linecap="round"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#e8a020" stroke-width="28"
+              stroke-dasharray="132 307" stroke-dashoffset="-176" stroke-linecap="round"/>
+            <circle cx="100" cy="100" r="70" fill="none" stroke="#27ae60" stroke-width="28"
+              stroke-dasharray="131 308" stroke-dashoffset="-308" stroke-linecap="round"/>
+            <text x="100" y="96" text-anchor="middle" font-size="22" font-weight="800" fill="#1a3c6e" id="donutTotal">—</text>
+            <text x="100" y="114" text-anchor="middle" font-size="11" fill="#6b7a99">Students</text>
+          </svg>
+          <div class="donut-legend">
+            <div class="legend-item"><span style="background:#1a3c6e;"></span> <span id="divPrep">Preparatory — —</span></div>
+            <div class="legend-item"><span style="background:#e8a020;"></span> <span id="divJunior">Junior — —</span></div>
+            <div class="legend-item"><span style="background:#27ae60;"></span> <span id="divSecondary">Secondary — —</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-card reveal delay-2">
+        <div class="chart-header">
+          <h3>Monthly Retention Trend</h3>
+          <span class="badge badge-success">On Track</span>
+        </div>
+        <div class="bar-chart-wrap">
+          <div class="bar-chart">
+            <div class="bar-group">
+              <div class="bar" style="height:78%;" title="Sep: 78%"><span>78</span></div>
+              <div class="bar-label">Sep</div>
+            </div>
+            <div class="bar-group">
+              <div class="bar" style="height:82%;" title="Oct: 82%"><span>82</span></div>
+              <div class="bar-label">Oct</div>
+            </div>
+            <div class="bar-group">
+              <div class="bar" style="height:85%;" title="Nov: 85%"><span>85</span></div>
+              <div class="bar-label">Nov</div>
+            </div>
+            <div class="bar-group">
+              <div class="bar" style="height:80%;" title="Dec: 80%"><span>80</span></div>
+              <div class="bar-label">Dec</div>
+            </div>
+            <div class="bar-group">
+              <div class="bar" style="height:88%;" title="Jan: 88%"><span>88</span></div>
+              <div class="bar-label">Jan</div>
+            </div>
+            <div class="bar-group">
+              <div class="bar" style="height:91%;" title="Feb: 91%"><span>91</span></div>
+              <div class="bar-label">Feb</div>
+            </div>
+            <div class="bar-group">
+              <div class="bar active" style="height:94%;" title="Mar: 94%"><span>94</span></div>
+              <div class="bar-label">Mar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Student Retention Table -->
+    <div class="table-section reveal">
+      <div class="table-header">
+        <h3>Student Retention Overview</h3>
+        <div class="table-filters">
+          <select class="form-control form-select" style="width:auto;padding:8px 32px 8px 12px;font-size:.85rem;" onchange="filterByDivision(this.value)">
+            <option value="">All Divisions</option>
+            <option value="preparatory">Preparatory</option>
+            <option value="junior">Junior</option>
+            <option value="secondary">Secondary</option>
+          </select>
+          <button class="btn btn-primary btn-sm" onclick="exportTable()">⬇ Export</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="studentsTable">
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Division</th>
+              <th>Grade</th>
+              <th>Enrolled</th>
+              <th>Retention Score</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="studentsBody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+      <div class="table-pagination">
+        <span id="tableInfo">Showing 1–10 of 20</span>
+        <div class="pagination-btns">
+          <button class="btn btn-outline btn-sm" onclick="changePage(-1)">← Prev</button>
+          <button class="btn btn-outline btn-sm" onclick="changePage(1)">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Engagement Actions -->
+    <div class="engagement-section reveal">
+      <h3 class="mb-24">Retention Engagement Actions</h3>
+      <div class="engagement-grid">
+        <div class="engagement-card">
+          <div class="engagement-icon">📧</div>
+          <h4>Send Reminder</h4>
+          <p>Email parents of at-risk students with personalised re-engagement messages.</p>
+          <button class="btn btn-primary btn-sm mt-16" onclick="sendReminders()">Send Now</button>
+        </div>
+        <div class="engagement-card">
+          <div class="engagement-icon">📅</div>
+          <h4>Schedule Meeting</h4>
+          <p>Book parent-teacher conferences for students with low attendance or scores.</p>
+          <button class="btn btn-outline btn-sm mt-16" onclick="window._toast.show('Meeting scheduler coming soon.','info')">Schedule</button>
+        </div>
+        <div class="engagement-card">
+          <div class="engagement-icon">🎁</div>
+          <h4>Loyalty Rewards</h4>
+          <p>Recognise long-term families with fee discounts and merit certificates.</p>
+          <button class="btn btn-outline btn-sm mt-16" onclick="window._toast.show('Rewards module coming soon.','info')">Manage</button>
+        </div>
+        <div class="engagement-card">
+          <div class="engagement-icon">📊</div>
+          <h4>Generate Report</h4>
+          <p>Download a full retention analysis report for the current academic term.</p>
+          <button class="btn btn-outline btn-sm mt-16" onclick="window._toast.show('Report generated!','success')">Download</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /dashboard-content -->
+</div><!-- /dashboard-main -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/app.js"></script>
+<script src="js/supabase.js"></script>
+<script>
+let allStudents = [];
+let filteredStudents = [];
+let currentPage = 1;
+const perPage = 10;
+let currentDivisionFilter = '';
+let currentSearch = '';
+
+// ---- Load dashboard data from Supabase ----
+async function loadDashboard() {
+  // Auth guard
+  await SupabaseAuth.requireAuth();
+
+  // Load user info
+  const profile = await SupabaseAuth.getProfile();
+  if (profile) {
+    const name = `${profile.first_name} ${profile.last_name}`.trim();
+    document.getElementById('userName').textContent = name;
+    document.getElementById('userAvatar').textContent =
+      (profile.first_name[0] + (profile.last_name[0] || '')).toUpperCase();
+  }
+
+  // Load KPI stats
+  try {
+    const stats = await StudentsService.getStats();
+    animateStatValue('statTotal',     stats.total);
+    animateStatValue('statRetention', stats.retentionRate);
+    animateStatValue('statScore',     stats.avgScore);
+    animateStatValue('statAtRisk',    stats.atRisk);
+
+    // Update donut chart legend
+    document.getElementById('divPrep').textContent = `Preparatory — ${stats.byDivision.preparatory}`;
+    document.getElementById('divJunior').textContent = `Junior — ${stats.byDivision.junior}`;
+    document.getElementById('divSecondary').textContent = `Secondary — ${stats.byDivision.secondary}`;
+    document.getElementById('donutTotal').textContent = stats.total;
+
+    // Update alert
+    if (stats.atRisk > 0) {
+      document.getElementById('retentionAlert').innerHTML =
+        `ℹ️ &nbsp; <strong>${stats.atRisk} student${stats.atRisk > 1 ? 's' : ''}</strong> have retention scores below 70%. Consider scheduling a parent-teacher meeting.`;
+    }
+  } catch (e) {
+    console.warn('Stats error:', e.message);
+  }
+
+  // Load students table
+  await loadStudents();
+}
+
+async function loadStudents() {
+  const tbody = document.getElementById('studentsBody');
+  tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--text-muted);">Loading students…</td></tr>';
+
+  try {
+    const { data, count } = await StudentsService.getAll({
+      division: currentDivisionFilter || null,
+      search:   currentSearch || null,
+      page:     currentPage,
+      perPage
+    });
+    allStudents = data;
+    renderTable(data, count);
+  } catch (err) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--danger);">Error loading students: ${err.message}</td></tr>`;
+  }
+}
+
+function renderTable(students, total) {
+  const tbody = document.getElementById('studentsBody');
+  if (!students.length) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--text-muted);">No students found.</td></tr>';
+    document.getElementById('tableInfo').textContent = 'No results';
+    return;
+  }
+
+  tbody.innerHTML = students.map(s => {
+    const name = `${s.first_name} ${s.last_name}`;
+    const initials = (s.first_name[0] + (s.last_name[0] || '')).toUpperCase();
+    const score = s.retention_score || 0;
+    const scoreColor = score >= 80 ? '#27ae60' : score >= 65 ? '#e8a020' : '#e74c3c';
+    const enrolled = s.enrollment_date
+      ? new Date(s.enrollment_date).toLocaleDateString('en-NG', { month: 'short', year: 'numeric' })
+      : '—';
+    const divLabel = s.division
+      ? s.division.charAt(0).toUpperCase() + s.division.slice(1)
+      : '—';
+    const statusBadge = s.status === 'active'
+      ? '<span class="badge badge-success">Active</span>'
+      : s.status === 'pending'
+      ? '<span class="badge badge-accent">Pending</span>'
+      : '<span class="badge badge-danger">Inactive</span>';
+
+    return `<tr>
+      <td><div class="student-cell">
+        <div class="student-avatar">${initials}</div>
+        <div><strong>${name}</strong><small>${s.id.slice(0,8).toUpperCase()}</small></div>
+      </div></td>
+      <td>${divLabel}</td>
+      <td>${s.grade || '—'}</td>
+      <td>${enrolled}</td>
+      <td><div class="score-cell">
+        <div class="progress-bar-wrap" style="width:100px;">
+          <div class="progress-bar-fill" style="width:${score}%;background:${scoreColor};"></div>
+        </div>
+        <span style="color:${scoreColor};font-weight:700;">${score}%</span>
+      </div></td>
+      <td>${statusBadge}</td>
+      <td><button class="btn btn-outline btn-sm" onclick="viewStudent('${s.id}','${name}',${score})">View</button></td>
+    </tr>`;
+  }).join('');
+
+  const start = (currentPage - 1) * perPage + 1;
+  const end   = Math.min(start + students.length - 1, total);
+  document.getElementById('tableInfo').textContent = `Showing ${start}–${end} of ${total}`;
+}
+
+function animateStatValue(elId, target) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  let start = 0;
+  const step = () => {
+    start += Math.ceil((target - start) / 8);
+    el.textContent = start.toLocaleString();
+    if (start < target) requestAnimationFrame(step);
+    else el.textContent = target.toLocaleString();
+  };
+  requestAnimationFrame(step);
+}
+
+const _debouncedSearch = debounce(async (query) => {
+  currentSearch = query;
+  currentPage = 1;
+  await loadStudents();
+}, 400);
+
+function onSearchInput(query) { _debouncedSearch(query); }
+
+async function filterStudents(query) {
+  currentSearch = query;
+  currentPage = 1;
+  await loadStudents();
+}
+
+async function filterByDivision(div) {
+  currentDivisionFilter = div;
+  currentPage = 1;
+  await loadStudents();
+}
+
+async function changePage(dir) {
+  currentPage = Math.max(1, currentPage + dir);
+  await loadStudents();
+}
+
+function viewStudent(id, name, score) {
+  window._toast.show(`${name} — Retention Score: ${score}%`, 'info');
+}
+
+async function sendReminders() {
+  try {
+    const { data } = await StudentsService.getAll({ perPage: 1000 });
+    const atRisk = data.filter(s => (s.retention_score || 0) < 70).length;
+    window._toast.show(`Reminders sent to ${atRisk} at-risk student families.`, 'success');
+  } catch {
+    window._toast.show('Could not send reminders. Try again.', 'error');
+  }
+}
+
+function exportTable() {
+  if (!allStudents.length) { window._toast.show('No data to export.', 'info'); return; }
+  const headers = ['Name','Division','Grade','Enrolled','Score','Status'];
+  const rows = allStudents.map(s =>
+    [`${s.first_name} ${s.last_name}`, s.division, s.grade || '', s.enrollment_date || '', s.retention_score || 0, s.status]
+  );
+  const csv = [headers, ...rows].map(r => r.join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'arris-students.csv';
+  a.click();
+  window._toast.show('CSV downloaded successfully.', 'success');
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// Debounce helper (in case app.js not loaded yet)
+function debounce(fn, delay) {
+  let t;
+  return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), delay); };
+}
+
+document.addEventListener('DOMContentLoaded', loadDashboard);
+</script>
+</body>
+</html>

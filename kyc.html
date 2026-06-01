@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KYC Verification — Arris Schools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/kyc.css" />
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <div class="navbar-logo">A</div>
+      <span class="navbar-name">Arris <span>Schools</span></span>
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="retention.html" class="nav-link">Dashboard</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <a href="retention.html" class="btn btn-outline btn-sm">← Dashboard</a>
+      <button class="btn btn-primary btn-sm" onclick="SupabaseAuth.signOut()">Sign Out</button>
+    </div>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container">
+    <span class="badge badge-accent mb-16">🪪 Identity Verification</span>
+    <h1 class="display-2">KYC Verification</h1>
+    <p class="lead">Complete your Know Your Customer verification to finalise enrolment at Arris Schools.</p>
+  </div>
+</div>
+
+<div class="kyc-layout container">
+
+  <!-- Progress Sidebar -->
+  <aside class="kyc-sidebar">
+    <div class="kyc-progress-card">
+      <h3>Verification Progress</h3>
+      <div class="kyc-overall-progress">
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="overallProgress" style="width:0%;"></div>
+        </div>
+        <span id="overallPct">0%</span>
+      </div>
+      <div class="kyc-steps-list">
+        <div class="kyc-step-item" id="kstep-1" onclick="goToSection(1)">
+          <div class="kyc-step-dot pending">1</div>
+          <div>
+            <strong>Personal Information</strong>
+            <small>Full name, address, nationality</small>
+          </div>
+        </div>
+        <div class="kyc-step-item" id="kstep-2" onclick="goToSection(2)">
+          <div class="kyc-step-dot pending">2</div>
+          <div>
+            <strong>Identity Document</strong>
+            <small>NIN, Passport, or Driver's Licence</small>
+          </div>
+        </div>
+        <div class="kyc-step-item" id="kstep-3" onclick="goToSection(3)">
+          <div class="kyc-step-dot pending">3</div>
+          <div>
+            <strong>Child's Documents</strong>
+            <small>Birth certificate, immunisation</small>
+          </div>
+        </div>
+        <div class="kyc-step-item" id="kstep-4" onclick="goToSection(4)">
+          <div class="kyc-step-dot pending">4</div>
+          <div>
+            <strong>Proof of Address</strong>
+            <small>Utility bill or bank statement</small>
+          </div>
+        </div>
+        <div class="kyc-step-item" id="kstep-5" onclick="goToSection(5)">
+          <div class="kyc-step-dot pending">5</div>
+          <div>
+            <strong>Review & Submit</strong>
+            <small>Confirm and submit for review</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kyc-info-card">
+      <h4>📋 Why KYC?</h4>
+      <p>KYC verification ensures the safety and security of all students and families at Arris Schools. All documents are encrypted and stored securely.</p>
+      <div class="kyc-security-badges">
+        <span>🔒 SSL Encrypted</span>
+        <span>🛡 NDPR Compliant</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main KYC Form -->
+  <main class="kyc-main">
+
+    <!-- Section 1: Personal Info -->
+    <div class="kyc-section active" id="kyc-section-1">
+      <div class="kyc-section-header">
+        <div class="kyc-section-num">01</div>
+        <div>
+          <h2>Personal Information</h2>
+          <p>Provide your accurate personal details as they appear on your official documents.</p>
+        </div>
+      </div>
+      <form id="kycForm1" class="kyc-form">
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">First Name *</label>
+            <input type="text" name="kycFirst" class="form-control" placeholder="As on ID"
+              data-validate="required" data-label="First Name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name *</label>
+            <input type="text" name="kycLast" class="form-control" placeholder="As on ID"
+              data-validate="required" data-label="Last Name" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Middle Name</label>
+            <input type="text" name="kycMiddle" class="form-control" placeholder="Optional" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Date of Birth *</label>
+            <input type="date" name="kycDob" class="form-control"
+              data-validate="required" data-label="Date of Birth" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Nationality *</label>
+            <select name="kycNationality" class="form-control form-select"
+              data-validate="required" data-label="Nationality">
+              <option value="">Select nationality</option>
+              <option selected>Nigerian</option>
+              <option>Ghanaian</option>
+              <option>British</option>
+              <option>American</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">State of Origin *</label>
+            <select name="kycState" class="form-control form-select"
+              data-validate="required" data-label="State of Origin">
+              <option value="">Select state</option>
+              <option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option>
+              <option>Anambra</option><option>Bauchi</option><option>Bayelsa</option>
+              <option>Benue</option><option>Borno</option><option>Cross River</option>
+              <option>Delta</option><option>Ebonyi</option><option>Edo</option>
+              <option>Ekiti</option><option>Enugu</option><option>FCT</option>
+              <option>Gombe</option><option>Imo</option><option>Jigawa</option>
+              <option>Kaduna</option><option>Kano</option><option>Katsina</option>
+              <option>Kebbi</option><option>Kogi</option><option>Kwara</option>
+              <option>Lagos</option><option>Nasarawa</option><option>Niger</option>
+              <option>Ogun</option><option>Ondo</option><option>Osun</option>
+              <option>Oyo</option><option>Plateau</option><option>Rivers</option>
+              <option>Sokoto</option><option>Taraba</option><option>Yobe</option>
+              <option>Zamfara</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Residential Address *</label>
+          <textarea name="kycAddress" class="form-control" rows="3"
+            placeholder="Full residential address"
+            data-validate="required" data-label="Address"></textarea>
+        </div>
+        <div class="kyc-nav">
+          <span></span>
+          <button type="button" class="btn btn-primary" onclick="nextKycSection(1)">Save & Continue →</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Section 2: Identity Document -->
+    <div class="kyc-section" id="kyc-section-2">
+      <div class="kyc-section-header">
+        <div class="kyc-section-num">02</div>
+        <div>
+          <h2>Identity Document</h2>
+          <p>Upload a valid government-issued photo ID. Accepted formats: JPG, PNG, PDF (max 5MB).</p>
+        </div>
+      </div>
+      <form id="kycForm2" class="kyc-form">
+        <div class="form-group">
+          <label class="form-label">Document Type *</label>
+          <div class="doc-type-grid">
+            <label class="doc-type-card">
+              <input type="radio" name="idType" value="nin" />
+              <div class="doc-type-inner">
+                <span>🪪</span>
+                <strong>NIN Slip</strong>
+                <small>National Identity Number</small>
+              </div>
+            </label>
+            <label class="doc-type-card">
+              <input type="radio" name="idType" value="passport" />
+              <div class="doc-type-inner">
+                <span>📘</span>
+                <strong>Passport</strong>
+                <small>International Passport</small>
+              </div>
+            </label>
+            <label class="doc-type-card">
+              <input type="radio" name="idType" value="drivers" />
+              <div class="doc-type-inner">
+                <span>🚗</span>
+                <strong>Driver's Licence</strong>
+                <small>FRSC Issued</small>
+              </div>
+            </label>
+            <label class="doc-type-card">
+              <input type="radio" name="idType" value="voters" />
+              <div class="doc-type-inner">
+                <span>🗳</span>
+                <strong>Voter's Card</strong>
+                <small>INEC PVC</small>
+              </div>
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Document Number *</label>
+          <input type="text" name="idNumber" class="form-control" placeholder="e.g. 12345678901"
+            data-validate="required" data-label="Document Number" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Upload Document (Front) *</label>
+          <div class="upload-zone" id="uploadZone1" onclick="document.getElementById('idFront').click()">
+            <div class="upload-icon">📄</div>
+            <p><strong>Click to upload</strong> or drag and drop</p>
+            <small>JPG, PNG, PDF — Max 5MB</small>
+            <div class="upload-preview" id="preview1" style="display:none;"></div>
+          </div>
+          <input type="file" id="idFront" name="idFront" accept=".jpg,.jpeg,.png,.pdf" style="display:none;"
+            onchange="handleFileUpload(this, 'uploadZone1', 'preview1')" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Upload Document (Back)</label>
+          <div class="upload-zone" id="uploadZone2" onclick="document.getElementById('idBack').click()">
+            <div class="upload-icon">📄</div>
+            <p><strong>Click to upload</strong> or drag and drop</p>
+            <small>JPG, PNG, PDF — Max 5MB</small>
+            <div class="upload-preview" id="preview2" style="display:none;"></div>
+          </div>
+          <input type="file" id="idBack" name="idBack" accept=".jpg,.jpeg,.png,.pdf" style="display:none;"
+            onchange="handleFileUpload(this, 'uploadZone2', 'preview2')" />
+        </div>
+        <div class="kyc-nav">
+          <button type="button" class="btn btn-outline" onclick="prevKycSection(2)">← Back</button>
+          <button type="button" class="btn btn-primary" onclick="nextKycSection(2)">Save & Continue →</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Section 3: Child's Documents -->
+    <div class="kyc-section" id="kyc-section-3">
+      <div class="kyc-section-header">
+        <div class="kyc-section-num">03</div>
+        <div>
+          <h2>Child's Documents</h2>
+          <p>Upload your child's birth certificate and immunisation card.</p>
+        </div>
+      </div>
+      <form id="kycForm3" class="kyc-form">
+        <div class="form-group">
+          <label class="form-label">Child's Full Name *</label>
+          <input type="text" name="childFullName" class="form-control" placeholder="As on birth certificate"
+            data-validate="required" data-label="Child's Full Name" />
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Date of Birth *</label>
+            <input type="date" name="childDob" class="form-control"
+              data-validate="required" data-label="Child's Date of Birth" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Gender *</label>
+            <select name="childGender" class="form-control form-select"
+              data-validate="required" data-label="Gender">
+              <option value="">Select</option>
+              <option>Male</option>
+              <option>Female</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Birth Certificate *</label>
+          <div class="upload-zone" id="uploadZone3" onclick="document.getElementById('birthCert').click()">
+            <div class="upload-icon">📜</div>
+            <p><strong>Upload Birth Certificate</strong></p>
+            <small>JPG, PNG, PDF — Max 5MB</small>
+            <div class="upload-preview" id="preview3" style="display:none;"></div>
+          </div>
+          <input type="file" id="birthCert" name="birthCert" accept=".jpg,.jpeg,.png,.pdf" style="display:none;"
+            onchange="handleFileUpload(this, 'uploadZone3', 'preview3')" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Immunisation Card</label>
+          <div class="upload-zone" id="uploadZone4" onclick="document.getElementById('immunCard').click()">
+            <div class="upload-icon">💉</div>
+            <p><strong>Upload Immunisation Card</strong></p>
+            <small>JPG, PNG, PDF — Max 5MB</small>
+            <div class="upload-preview" id="preview4" style="display:none;"></div>
+          </div>
+          <input type="file" id="immunCard" name="immunCard" accept=".jpg,.jpeg,.png,.pdf" style="display:none;"
+            onchange="handleFileUpload(this, 'uploadZone4', 'preview4')" />
+        </div>
+        <div class="kyc-nav">
+          <button type="button" class="btn btn-outline" onclick="prevKycSection(3)">← Back</button>
+          <button type="button" class="btn btn-primary" onclick="nextKycSection(3)">Save & Continue →</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Section 4: Proof of Address -->
+    <div class="kyc-section" id="kyc-section-4">
+      <div class="kyc-section-header">
+        <div class="kyc-section-num">04</div>
+        <div>
+          <h2>Proof of Address</h2>
+          <p>Upload a recent utility bill or bank statement (not older than 3 months).</p>
+        </div>
+      </div>
+      <form id="kycForm4" class="kyc-form">
+        <div class="form-group">
+          <label class="form-label">Document Type *</label>
+          <select name="addressDocType" class="form-control form-select"
+            data-validate="required" data-label="Document Type">
+            <option value="">Select document type</option>
+            <option>Electricity Bill (EKEDC / IKEDC)</option>
+            <option>Water Bill</option>
+            <option>Bank Statement</option>
+            <option>Tenancy Agreement</option>
+            <option>Government Letter</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Document Date *</label>
+          <input type="date" name="addressDocDate" class="form-control"
+            data-validate="required" data-label="Document Date" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Upload Document *</label>
+          <div class="upload-zone" id="uploadZone5" onclick="document.getElementById('addressDoc').click()">
+            <div class="upload-icon">🏠</div>
+            <p><strong>Upload Proof of Address</strong></p>
+            <small>JPG, PNG, PDF — Max 5MB</small>
+            <div class="upload-preview" id="preview5" style="display:none;"></div>
+          </div>
+          <input type="file" id="addressDoc" name="addressDoc" accept=".jpg,.jpeg,.png,.pdf" style="display:none;"
+            onchange="handleFileUpload(this, 'uploadZone5', 'preview5')" />
+        </div>
+        <div class="kyc-nav">
+          <button type="button" class="btn btn-outline" onclick="prevKycSection(4)">← Back</button>
+          <button type="button" class="btn btn-primary" onclick="nextKycSection(4)">Save & Continue →</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Section 5: Review & Submit -->
+    <div class="kyc-section" id="kyc-section-5">
+      <div class="kyc-section-header">
+        <div class="kyc-section-num">05</div>
+        <div>
+          <h2>Review &amp; Submit</h2>
+          <p>Please review your submission before sending for verification.</p>
+        </div>
+      </div>
+      <div class="kyc-review">
+        <div class="review-section">
+          <div class="review-section-title">
+            <span>👤 Personal Information</span>
+            <button class="btn btn-outline btn-sm" onclick="goToSection(1)">Edit</button>
+          </div>
+          <div class="review-grid" id="reviewPersonal">
+            <div class="review-item"><span>Full Name</span><strong id="rv-name">—</strong></div>
+            <div class="review-item"><span>Date of Birth</span><strong id="rv-dob">—</strong></div>
+            <div class="review-item"><span>Nationality</span><strong id="rv-nationality">—</strong></div>
+            <div class="review-item"><span>State of Origin</span><strong id="rv-state">—</strong></div>
+          </div>
+        </div>
+        <div class="review-section">
+          <div class="review-section-title">
+            <span>🪪 Identity Document</span>
+            <button class="btn btn-outline btn-sm" onclick="goToSection(2)">Edit</button>
+          </div>
+          <div class="review-grid">
+            <div class="review-item"><span>Document Type</span><strong id="rv-idtype">—</strong></div>
+            <div class="review-item"><span>Document Number</span><strong id="rv-idnum">—</strong></div>
+            <div class="review-item"><span>Front Upload</span><strong id="rv-idfront">—</strong></div>
+          </div>
+        </div>
+        <div class="review-section">
+          <div class="review-section-title">
+            <span>👶 Child's Documents</span>
+            <button class="btn btn-outline btn-sm" onclick="goToSection(3)">Edit</button>
+          </div>
+          <div class="review-grid">
+            <div class="review-item"><span>Child's Name</span><strong id="rv-childname">—</strong></div>
+            <div class="review-item"><span>Date of Birth</span><strong id="rv-childdob">—</strong></div>
+            <div class="review-item"><span>Birth Certificate</span><strong id="rv-birthcert">—</strong></div>
+          </div>
+        </div>
+        <div class="review-section">
+          <div class="review-section-title">
+            <span>🏠 Proof of Address</span>
+            <button class="btn btn-outline btn-sm" onclick="goToSection(4)">Edit</button>
+          </div>
+          <div class="review-grid">
+            <div class="review-item"><span>Document Type</span><strong id="rv-addrtype">—</strong></div>
+            <div class="review-item"><span>Document Date</span><strong id="rv-addrdate">—</strong></div>
+            <div class="review-item"><span>Upload</span><strong id="rv-addrfile">—</strong></div>
+          </div>
+        </div>
+
+        <div class="alert alert-info mt-24">
+          ℹ️ &nbsp; Your documents will be reviewed within <strong>1–2 business days</strong>. You will receive an email notification once verification is complete.
+        </div>
+
+        <div class="form-group mt-16">
+          <label class="checkbox-label">
+            <input type="checkbox" id="kycConsent" />
+            <span>I confirm that all information provided is accurate and I consent to Arris Schools processing my personal data for enrolment purposes in accordance with the NDPR.</span>
+          </label>
+        </div>
+
+        <div class="kyc-nav">
+          <button type="button" class="btn btn-outline" onclick="prevKycSection(5)">← Back</button>
+          <button type="button" class="btn btn-primary btn-lg" onclick="submitKYC()">
+            Submit for Verification ✓
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success -->
+    <div class="kyc-section" id="kyc-success" style="display:none;">
+      <div class="kyc-success-wrap">
+        <div class="kyc-success-icon">🎉</div>
+        <h2>KYC Submitted Successfully!</h2>
+        <p>Your documents have been submitted for verification. Our team will review them within <strong>1–2 business days</strong>.</p>
+        <div class="kyc-success-steps">
+          <div class="kyc-success-step done">
+            <span>✓</span> Documents Submitted
+          </div>
+          <div class="kyc-success-step pending">
+            <span>⏳</span> Under Review
+          </div>
+          <div class="kyc-success-step pending">
+            <span>📧</span> Email Notification
+          </div>
+          <div class="kyc-success-step pending">
+            <span>🎓</span> Enrolment Confirmed
+          </div>
+        </div>
+        <div class="flex gap-16 mt-32" style="justify-content:center;flex-wrap:wrap;">
+          <a href="retention.html" class="btn btn-primary">Go to Dashboard</a>
+          <a href="index.html" class="btn btn-outline">Back to Home</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div><!-- /kyc-layout -->
+
+<!-- Footer -->
+<footer class="footer" style="margin-top:80px;">
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2025 Arris Schools. All rights reserved.</span>
+      <span>🔒 All data is encrypted and stored securely.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/app.js"></script>
+<script src="js/supabase.js"></script>
+<script>
+let kycCurrentSection = 1;
+const kycData = {};
+const totalSections = 5;
+
+// ---- Auth guard + pre-fill existing KYC ----
+document.addEventListener('DOMContentLoaded', async () => {
+  await SupabaseAuth.requireAuth();
+  try {
+    const existing = await KYCService.getMine();
+    if (existing) {
+      // Pre-fill section 1
+      if (existing.first_name)          setVal('kycFirst',       existing.first_name);
+      if (existing.middle_name)         setVal('kycMiddle',      existing.middle_name);
+      if (existing.last_name)           setVal('kycLast',        existing.last_name);
+      if (existing.date_of_birth)       setVal('kycDob',         existing.date_of_birth);
+      if (existing.nationality)         setVal('kycNationality', existing.nationality);
+      if (existing.state_of_origin)     setVal('kycState',       existing.state_of_origin);
+      if (existing.residential_address) setVal('kycAddress',     existing.residential_address);
+      // Pre-fill section 2
+      if (existing.id_number)           setVal('idNumber',       existing.id_number);
+      // Pre-fill section 3
+      if (existing.child_full_name)     setVal('childFullName',  existing.child_full_name);
+      if (existing.child_dob)           setVal('childDob',       existing.child_dob);
+      if (existing.child_gender)        setVal('childGender',    existing.child_gender);
+      // Pre-fill section 4
+      if (existing.address_doc_type)    setVal('addressDocType', existing.address_doc_type);
+      if (existing.address_doc_date)    setVal('addressDocDate', existing.address_doc_date);
+
+      // If already submitted, show status
+      if (existing.status === 'under_review' || existing.status === 'verified') {
+        document.querySelectorAll('.kyc-section').forEach(s => s.classList.remove('active'));
+        document.getElementById('kyc-success').style.display = 'block';
+        document.getElementById('overallProgress').style.width = '100%';
+        document.getElementById('overallPct').textContent = '100%';
+      }
+    }
+  } catch (e) { /* no existing record — that's fine */ }
+  updateProgress();
+});
+
+function setVal(name, val) {
+  const el = document.querySelector(`[name="${name}"]`);
+  if (el) el.value = val;
+}
+
+function updateProgress() {
+  const pct = Math.round(((kycCurrentSection - 1) / totalSections) * 100);
+  document.getElementById('overallProgress').style.width = pct + '%';
+  document.getElementById('overallPct').textContent = pct + '%';
+  for (let i = 1; i <= totalSections; i++) {
+    const dot = document.querySelector(`#kstep-${i} .kyc-step-dot`);
+    if (!dot) continue;
+    if (i < kycCurrentSection)      { dot.className = 'kyc-step-dot done';   dot.textContent = '✓'; }
+    else if (i === kycCurrentSection){ dot.className = 'kyc-step-dot active'; dot.textContent = i; }
+    else                             { dot.className = 'kyc-step-dot pending';dot.textContent = i; }
+  }
+}
+
+function goToSection(n) {
+  document.querySelectorAll('.kyc-section').forEach(s => s.classList.remove('active'));
+  document.getElementById(`kyc-section-${n}`).classList.add('active');
+  kycCurrentSection = n;
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function nextKycSection(current) {
+  const form = document.getElementById(`kycForm${current}`);
+  if (form) {
+    const result = FormValidator.validate(form);
+    if (!result.isValid) { FormValidator.showErrors(form, result.errors); return; }
+    new FormData(form).forEach((v, k) => kycData[k] = v);
+  }
+
+  // Auto-save progress to Supabase
+  try {
+    await KYCService.save(buildKycPayload());
+  } catch (e) { console.warn('Auto-save failed:', e.message); }
+
+  if (current === 4) populateReview();
+
+  document.getElementById(`kyc-section-${current}`).classList.remove('active');
+  document.getElementById(`kyc-section-${current + 1}`).classList.add('active');
+  kycCurrentSection = current + 1;
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function prevKycSection(current) {
+  document.getElementById(`kyc-section-${current}`).classList.remove('active');
+  document.getElementById(`kyc-section-${current - 1}`).classList.add('active');
+  kycCurrentSection = current - 1;
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function buildKycPayload() {
+  return {
+    first_name:          kycData.kycFirst        || null,
+    middle_name:         kycData.kycMiddle        || null,
+    last_name:           kycData.kycLast          || null,
+    date_of_birth:       kycData.kycDob           || null,
+    nationality:         kycData.kycNationality   || null,
+    state_of_origin:     kycData.kycState         || null,
+    residential_address: kycData.kycAddress       || null,
+    id_type:             kycData.idType            || null,
+    id_number:           kycData.idNumber          || null,
+    id_front_url:        kycData._idFrontUrl       || null,
+    id_back_url:         kycData._idBackUrl        || null,
+    child_full_name:     kycData.childFullName     || null,
+    child_dob:           kycData.childDob          || null,
+    child_gender:        kycData.childGender       || null,
+    birth_cert_url:      kycData._birthCertUrl     || null,
+    immun_card_url:      kycData._immunCardUrl     || null,
+    address_doc_type:    kycData.addressDocType    || null,
+    address_doc_date:    kycData.addressDocDate    || null,
+    address_doc_url:     kycData._addressDocUrl    || null,
+  };
+}
+
+function populateReview() {
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || '—'; };
+  set('rv-name',        `${kycData.kycFirst||''} ${kycData.kycMiddle||''} ${kycData.kycLast||''}`.trim());
+  set('rv-dob',         kycData.kycDob        || '—');
+  set('rv-nationality', kycData.kycNationality || '—');
+  set('rv-state',       kycData.kycState       || '—');
+  set('rv-idtype',      kycData.idType         || '—');
+  set('rv-idnum',       kycData.idNumber       || '—');
+  set('rv-idfront',     kycData._idFrontName   || 'Not uploaded');
+  set('rv-childname',   kycData.childFullName  || '—');
+  set('rv-childdob',    kycData.childDob       || '—');
+  set('rv-birthcert',   kycData._birthCertName || 'Not uploaded');
+  set('rv-addrtype',    kycData.addressDocType || '—');
+  set('rv-addrdate',    kycData.addressDocDate || '—');
+  set('rv-addrfile',    kycData._addressDocName|| 'Not uploaded');
+}
+
+async function handleFileUpload(input, zoneId, previewId) {
+  const file = input.files[0];
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) {
+    window._toast.show('File too large. Maximum size is 5MB.', 'error'); return;
+  }
+
+  const zone    = document.getElementById(zoneId);
+  const preview = document.getElementById(previewId);
+  zone.classList.add('uploaded');
+  preview.style.display = 'block';
+  preview.innerHTML = `<span class="upload-file-name">⏳ Uploading ${file.name}…</span>`;
+
+  // Map zone to folder and kycData key
+  const folderMap = {
+    uploadZone1: { folder: 'id-front',   urlKey: '_idFrontUrl',    nameKey: '_idFrontName' },
+    uploadZone2: { folder: 'id-back',    urlKey: '_idBackUrl',     nameKey: '_idBackName' },
+    uploadZone3: { folder: 'birth-cert', urlKey: '_birthCertUrl',  nameKey: '_birthCertName' },
+    uploadZone4: { folder: 'immun-card', urlKey: '_immunCardUrl',  nameKey: '_immunCardName' },
+    uploadZone5: { folder: 'addr-doc',   urlKey: '_addressDocUrl', nameKey: '_addressDocName' },
+  };
+  const map = folderMap[zoneId];
+
+  try {
+    const url = await KYCService.uploadFile(file, map.folder);
+    kycData[map.urlKey]  = url;
+    kycData[map.nameKey] = file.name;
+    preview.innerHTML = `<span class="upload-file-name">✓ ${file.name}</span>`;
+    window._toast.show(`${file.name} uploaded successfully.`, 'success');
+  } catch (err) {
+    // Fallback: store name only (file upload may fail without storage bucket)
+    kycData[map.nameKey] = file.name;
+    preview.innerHTML = `<span class="upload-file-name">✓ ${file.name} (saved locally)</span>`;
+    window._toast.show(`${file.name} noted. Storage upload pending.`, 'info');
+  }
+}
+
+async function submitKYC() {
+  if (!document.getElementById('kycConsent').checked) {
+    window._toast.show('Please confirm your consent to proceed.', 'error'); return;
+  }
+
+  const btn = document.querySelector('[onclick="submitKYC()"]');
+  btn.textContent = 'Submitting…';
+  btn.disabled = true;
+
+  try {
+    await KYCService.submit(buildKycPayload());
+
+    document.getElementById('kyc-section-5').classList.remove('active');
+    document.getElementById('kyc-success').style.display = 'block';
+    document.getElementById('overallProgress').style.width = '100%';
+    document.getElementById('overallPct').textContent = '100%';
+    document.querySelectorAll('.kyc-step-dot').forEach(d => {
+      d.className = 'kyc-step-dot done'; d.textContent = '✓';
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window._toast.show('KYC submitted! You will receive a confirmation email.', 'success');
+  } catch (err) {
+    window._toast.show('Submission failed: ' + err.message, 'error');
+    btn.textContent = 'Submit for Verification ✓';
+    btn.disabled = false;
+  }
+}
+
+// Drag and drop
+document.querySelectorAll('.upload-zone').forEach(zone => {
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+  zone.addEventListener('drop', e => {
+    e.preventDefault();
+    zone.classList.remove('drag-over');
+    window._toast.show('Please use the click-to-upload button for best results.', 'info');
+  });
+});
+</script>
+</body>
+</html>

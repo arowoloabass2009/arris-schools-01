@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Arris Schools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body class="auth-body">
+
+<div class="auth-layout">
+  <!-- Left Panel -->
+  <div class="auth-panel">
+    <a href="index.html" class="auth-brand">
+      <div class="navbar-logo" style="width:52px;height:52px;font-size:1.5rem;">A</div>
+      <div>
+        <div class="navbar-name" style="font-size:1.4rem;color:#fff;">Arris <span style="color:var(--accent);">Schools</span></div>
+        <div style="font-size:.8rem;color:rgba(255,255,255,.6);">Excellence in Education</div>
+      </div>
+    </a>
+    <div class="auth-panel-content">
+      <h2 class="auth-panel-title">Welcome Back!</h2>
+      <p class="auth-panel-sub">Sign in to access your parent portal, track your child's progress, and manage enrolment.</p>
+      <div class="auth-features">
+        <div class="auth-feature"><span>✓</span> View academic reports</div>
+        <div class="auth-feature"><span>✓</span> Track application status</div>
+        <div class="auth-feature"><span>✓</span> Manage KYC documents</div>
+        <div class="auth-feature"><span>✓</span> Communicate with teachers</div>
+      </div>
+    </div>
+    <div class="auth-panel-quote">
+      <blockquote>"Education is the most powerful weapon which you can use to change the world."</blockquote>
+      <cite>— Nelson Mandela</cite>
+    </div>
+  </div>
+
+  <!-- Right Form -->
+  <div class="auth-form-side">
+    <div class="auth-form-wrap" style="max-width:440px;">
+      <div class="auth-form-header">
+        <h1>Sign In</h1>
+        <p>Don't have an account? <a href="signup.html" class="auth-link">Register here</a></p>
+      </div>
+
+      <div id="loginAlert" style="display:none;"></div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <div class="input-icon-wrap">
+            <span class="icon">✉</span>
+            <input type="email" name="email" class="form-control" placeholder="you@example.com"
+              data-validate="required|email" data-label="Email" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" style="display:flex;justify-content:space-between;">
+            Password
+            <a href="#" class="auth-link" style="font-weight:400;">Forgot password?</a>
+          </label>
+          <div class="input-icon-wrap">
+            <span class="icon">🔒</span>
+            <input type="password" id="password" name="password" class="form-control"
+              placeholder="Enter your password"
+              data-validate="required" data-label="Password" />
+            <button type="button" class="pw-toggle" onclick="togglePw()" title="Show/hide password">👁</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" name="remember" />
+            <span>Keep me signed in</span>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="loginBtn">
+          Sign In →
+        </button>
+      </form>
+
+      <div class="auth-divider"><span>or continue with</span></div>
+
+      <div class="social-btns">
+        <button class="social-btn" onclick="demoLogin()">
+          <span>🎓</span> Demo Account
+        </button>
+        <button class="social-btn" onclick="window._toast.show('Google login coming soon.','info')">
+          <span>G</span> Google
+        </button>
+      </div>
+
+      <p class="auth-footer-note">
+        By signing in, you agree to our <a href="#" class="auth-link">Terms</a> and <a href="#" class="auth-link">Privacy Policy</a>.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/app.js"></script>
+<script src="js/supabase.js"></script>
+<script>
+  async function handleLogin(e) {
+    e.preventDefault();
+    const form = e.target;
+    const result = FormValidator.validate(form);
+    if (!result.isValid) { FormValidator.showErrors(form, result.errors); return; }
+
+    const email    = form.querySelector('[name="email"]').value;
+    const password = form.querySelector('[name="password"]').value;
+    const btn      = document.getElementById('loginBtn');
+
+    btn.textContent = 'Signing in…';
+    btn.disabled = true;
+
+    try {
+      const data = await SupabaseAuth.signIn(email, password);
+      const name = data.user?.user_metadata?.first_name || data.user?.email || 'User';
+      window._toast.show(`Welcome back, ${name}!`, 'success');
+      setTimeout(() => window.location.href = 'retention.html', 1000);
+    } catch (err) {
+      const alertEl = document.getElementById('loginAlert');
+      alertEl.style.display = 'flex';
+      alertEl.className = 'alert alert-danger';
+      alertEl.innerHTML = '✕ &nbsp; ' + (err.message || 'Invalid email or password.');
+      btn.textContent = 'Sign In →';
+      btn.disabled = false;
+    }
+  }
+
+  async function demoLogin() {
+    document.querySelector('[name="email"]').value = 'demo@arrisschools.edu.ng';
+    document.querySelector('[name="password"]').value = 'Demo@1234';
+    window._toast.show('Demo credentials filled. Click Sign In.', 'info');
+  }
+
+  function togglePw() {
+    const pw = document.getElementById('password');
+    pw.type = pw.type === 'password' ? 'text' : 'password';
+  }
+</script>
+</body>
+</html>

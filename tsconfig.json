@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "module": "None",
+    "lib": ["ES2017", "DOM", "DOM.Iterable"],
+    "outDir": "./js",
+    "rootDir": "./js",
+    "strict": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "removeComments": false,
+    "sourceMap": true,
+    "declaration": false,
+    "noEmitOnError": false
+  },
+  "include": ["js/**/*.ts"],
+  "exclude": ["node_modules"]
+}

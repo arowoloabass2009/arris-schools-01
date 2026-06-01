@@ -1,0 +1,266 @@
+/* ============================================================
+   ARRIS SCHOOLS — Auth Pages (Login / Signup) Styles
+   ============================================================ */
+
+.auth-body { background: var(--bg); min-height: 100vh; }
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  min-height: 100vh;
+}
+
+/* Left Panel */
+.auth-panel {
+  background: linear-gradient(160deg, #0d2347 0%, #1a3c6e 60%, #2a5298 100%);
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  overflow: hidden;
+}
+.auth-panel::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: rgba(232,160,32,.12);
+}
+.auth-panel::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -80px;
+  width: 240px; height: 240px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.04);
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 48px;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-panel-content { flex: 1; position: relative; z-index: 1; }
+
+.auth-panel-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+}
+.auth-panel-sub {
+  color: rgba(255,255,255,.7);
+  font-size: .95rem;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+.auth-features { display: flex; flex-direction: column; gap: 14px; }
+.auth-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255,255,255,.85);
+  font-size: .9rem;
+}
+.auth-feature span {
+  width: 24px; height: 24px;
+  background: rgba(232,160,32,.25);
+  color: var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.auth-panel-divisions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+  position: relative;
+  z-index: 1;
+}
+.panel-div-badge {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.2);
+  color: rgba(255,255,255,.85);
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: .8rem;
+  font-weight: 500;
+}
+
+.auth-panel-quote {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,.1);
+  position: relative;
+  z-index: 1;
+}
+.auth-panel-quote blockquote {
+  color: rgba(255,255,255,.7);
+  font-style: italic;
+  font-size: .88rem;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+.auth-panel-quote cite {
+  color: var(--accent);
+  font-size: .8rem;
+  font-style: normal;
+}
+
+/* Right Form Side */
+.auth-form-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  overflow-y: auto;
+}
+
+.auth-form-wrap {
+  width: 100%;
+  max-width: 520px;
+  animation: fadeInUp .6s ease both;
+}
+
+.auth-form-header { margin-bottom: 32px; }
+.auth-form-header h1 {
+  font-size: 2rem;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+.auth-form-header p { color: var(--text-muted); font-size: .95rem; }
+
+.auth-link {
+  color: var(--primary-light);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.auth-link:hover { color: var(--accent); }
+
+/* Signup Steps */
+.signup-step { display: none; animation: fadeInUp .4s ease both; }
+.signup-step.active { display: block; }
+
+.step-nav {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+.step-nav .btn { flex: 1; justify-content: center; }
+
+/* Radio Group */
+.radio-group { display: flex; gap: 24px; margin-top: 4px; }
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: .95rem;
+  color: var(--text);
+}
+.radio-label input[type="radio"] { accent-color: var(--primary); width: 16px; height: 16px; }
+
+/* Checkbox */
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-size: .9rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.checkbox-label input[type="checkbox"] { accent-color: var(--primary); width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px; }
+
+/* Password toggle */
+.input-icon-wrap .pw-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 4px;
+  color: var(--text-muted);
+}
+
+/* Divider */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+  color: var(--text-muted);
+  font-size: .85rem;
+}
+.auth-divider::before, .auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* Social Buttons */
+.social-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+.social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: var(--transition);
+}
+.social-btn:hover {
+  border-color: var(--primary);
+  background: rgba(26,60,110,.04);
+}
+
+.auth-footer-note {
+  text-align: center;
+  font-size: .8rem;
+  color: var(--text-muted);
+}
+
+/* Success State */
+.signup-success {
+  text-align: center;
+  padding: 40px 20px;
+  animation: fadeInUp .5s ease both;
+}
+.success-icon { font-size: 4rem; margin-bottom: 20px; }
+.signup-success h2 { color: var(--primary); margin-bottom: 12px; }
+.signup-success p  { color: var(--text-muted); line-height: 1.7; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .auth-layout { grid-template-columns: 1fr; }
+  .auth-panel  { display: none; }
+  .auth-form-side { padding: 60px 24px 40px; }
+}
+@media (max-width: 480px) {
+  .auth-form-wrap { max-width: 100%; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .social-btns { grid-template-columns: 1fr; }
+}
