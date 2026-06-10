@@ -4,7 +4,7 @@
   "description": "Arris Schools — Professional Web App (Preparatory, Junior & Secondary)",
   "main": "index.html",
   "scripts": {
-    "build": "tsc",
+    "build:ts": "tsc",
     "watch": "tsc --watch",
     "dev": "npx lite-server",
     "start": "npx lite-server"
